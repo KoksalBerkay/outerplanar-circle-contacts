@@ -2,6 +2,8 @@
 
 Köksal Berkay Denktaş · [ORCID 0009-0008-9261-1007](https://orcid.org/0009-0008-9261-1007)
 
+Preprint DOI [`10.5281/zenodo.25424499`](https://doi.org/10.5281/zenodo.25424499).
+
 [Read the paper (PDF)](paper/Denktas%20-%20Balanced%20circle%20contacts%20for%20all%20outerplanar%20graphs.pdf)
 
 ## What the paper proves
