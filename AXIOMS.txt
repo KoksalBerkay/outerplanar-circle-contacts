@@ -1,0 +1,9 @@
+'BalancedCircle.compare_along_chain' depends on axioms: [propext, Quot.sound]
+'BalancedCircle.ring_constant' does not depend on any axioms
+'BalancedCircle.squared_ring_constant' does not depend on any axioms
+'BalancedCircle.block_growth_margin' does not depend on any axioms
+'BalancedCircle.normalized_center' does not depend on any axioms
+'BalancedCircle.radius_exponent' does not depend on any axioms
+'BalancedCircle.clearance_exponent' does not depend on any axioms
+'BalancedCircle.block_partition_size' depends on axioms: [propext]
+'BalancedCircle.sample_shells' does not depend on any axioms

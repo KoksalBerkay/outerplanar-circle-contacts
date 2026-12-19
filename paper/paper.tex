@@ -1,0 +1,113 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,hyperref}
+\hypersetup{hidelinks,pdftitle={Balanced circle contacts for all outerplanar graphs},pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+\addtolength{\textheight}{0.42in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Balanced circle contacts]{Balanced circle contacts for all outerplanar graphs}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\subjclass[2020]{05C62, 52C15}
+\keywords{Outerplanar graphs, circle packing, Ring Lemma, contact representation}
+\begin{document}
+\begin{abstract}
+I show that every outerplanar graph has an exact circle-contact representation with polynomially bounded radius ratio. This answers a question of Alam, David Eppstein, Goodrich, Kobourov and Pupyrev. I augment the graph so that every original vertex is reachable from a normalized disk along a logarithmic-length path whose sources have degree at most seven. A one-sided application of the Ring Lemma then controls the radii, even when original vertices have large degree. The same packing has an inverse-polynomial gap for every nonedge.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In a circle-contact representation of a simple graph, closed disks have disjoint interiors, and two disks are tangent exactly when their vertices are adjacent. Koebe's theorem gives such a representation of every planar graph, but some planar graphs need exponentially different radii~\cite{Alam}. Alam, David Eppstein, Goodrich, Kobourov and Pupyrev asked whether every outerplanar graph admits a \emph{balanced} representation, meaning the ratio of largest to smallest radius is polynomial in the number of vertices~\cite[Section 5 of the extended version]{Alam}. They established this for several subclasses, and Jain, Pallathumadam and Rajendraprasad observed that the outerpath result extends to linear outerplanar graphs by induced-subgraph restriction~\cite[Theorem 7 and Remark 3]{Jain}. I prove the statement for the full class.
+
+\begin{theorem}\label{main}
+Let $G$ be a simple outerplanar graph on $n\ge1$ vertices. It has an exact circle-contact representation with all radii between $2^{-107}n^{-26}$ and $1$. In the same normalization, the distance between the disks of any nonadjacent pair is at least $2^{-444}n^{-104}$.
+\end{theorem}
+
+The constants in Theorem~\ref{main} are not optimized. The central idea is that the radius comparison along an edge needs a degree bound only at the \emph{source} of that comparison. I use bounded-degree auxiliary vertices as sources and keep the original vertices as endpoints. The argument works without requiring $G$ to be connected, maximal, or of bounded degree.
+
+\section{Bounded-degree paths in an augmentation}
+\begin{lemma}\label{augmentation}
+If $n\ge4$, $G$ is induced in a simple plane triangulation of the sphere with a chosen outer face $abd$ and an interior vertex $c$ adjacent to $a,b,d$. For every vertex of a designated rim containing all original vertices, there is a path from $c$ to that vertex of length at most $\lceil\log_2 n\rceil+3$. Every source on each path is interior and has degree at most seven. Every vertex outside the rim and the added annuli, other than the cap vertex $d$, was inserted inside an initial rim face and is adjacent to at least three rim vertices.
+\end{lemma}
+\begin{proof}
+Place the original vertices in a cyclic order such that their edges can be drawn as noncrossing chords. This is the one-page characterization of outerplanarity~\cite{BK}. For a disconnected graph one can concatenate such orders, one per component. The endpoints of chords from different components then cannot interleave. Insert a spacer between each pair of successive originals. On the resulting strictly convex $2n$-vertex rim, draw the old chords and the rim edges. All faces inside the rim are convex polygons, since each noncrossing chord splits one convex cell into two. Triangulate each nontriangular face by inserting one interior vertex and joining it to each boundary vertex. No old--old edge has been added.
+
+To shrink a rim of size $m>3$, put a new cycle of size $m'=\max(3,\lceil m/2\rceil)$ outside it. Split the old cycle into $m'$ consecutive nonempty blocks of size one or two, and associate one new vertex $u_i$ to each block $B_i$. Join $u_i$ to every vertex of $B_i$ and to the first vertex of $B_{i+1}$, with cyclic indices. These edges triangulate the annulus. More explicitly, connect each $u_i$ to the first vertex of $B_i$ by disjoint arcs in the annulus, then fan from $u_i$ in the sector bounded by two successive connectors. This produces triangles on the old edges from the beginning of $B_i$ through the beginning of $B_{i+1}$, and one triangle on the new edge $u_i u_{i+1}$.
+
+A vertex of an intermediate cycle has at most three inward neighbors, two cyclic neighbors, and at most two outward neighbors. The cycle sizes after $t$ steps are $\max(3,\lceil 2n/2^t\rceil)$; let $s$ be the first step at which the size is three. Thus $s\le\lceil\log_2 n\rceil$. For example, for $n=10$ the sizes are $20,10,5,3$. Cap the last triangle $abc$ by a new vertex $d$ joined to each of $a,b,c$, and choose $abd$ as the exterior face. Vertex $c$ is interior and has degree at most six. Since the initial rim has size at least eight, there is a penultimate cycle of auxiliary vertices, of size four, five, or six. From $c$ one reaches some vertex on it in one step and any of its vertices with at most three further cyclic steps. Any vertex on the initial rim has an outward neighbor at each layer on a path up to that penultimate cycle. Reversing this path after the cyclic walk gives at most $4+(s-1)=s+3$ steps from $c$. The sources on this walk are all interior and of degree at most seven; deleting repeated portions gives a path if necessary.
+\end{proof}
+
+\section{A one-sided radius comparison}
+I use the disk version of the circle-packing theorem: for a sphere triangulation with a specified exterior face, the three exterior disks can be normalized to mutually tangent unit disks, with the remaining disks in the bounded interstice. This is the usual Koebe--Andreev--Thurston theorem~\cite{Koebe,RS}; equivalently one can M\"obius-normalize the three boundary circles. Tangencies are exactly the edges, and the straight drawing on centers has the specified triangulation. For the latter fact, a center segment for an edge is contained in the union of its two disks. Apart from common endpoints such segments do not cross: distinct interiors are disjoint, and three disks of positive radius with disjoint interiors cannot meet at the same point. At an interior vertex the incident face triangles are nondegenerate, since their side lengths are sums of pairs of positive radii. Thus the successive directions to neighbors make angles strictly between zero and $\pi$ and turn once around the center.
+
+\begin{lemma}\label{ring}
+If a disk $D$ represents an interior vertex of degree $d\le7$ in such a triangulated packing, each neighboring disk has radius at least $2^{-26}$ times the radius of $D$. No degree bound at the neighbor is needed.
+\end{lemma}
+\begin{proof}
+Here is an elementary numerical bound using the Ring Lemma geometry~\cite{RS}. Scale the central radius to $1$. For a neighbor of radius $r_i$, let $u_i$ be its unit direction from the center and $q_i=\sqrt{r_i/(1+r_i)}$. The squared distance of two petal centers is
+\[
+ (r_i-r_j)^2+(1+r_i)(1+r_j)|u_i-u_j|^2.
+\]
+Disjoint interiors therefore give $|u_i-u_j|\ge2q_iq_j$, with equality for successive petals because they are tangent.
+
+Suppose a consecutive block of $k$ directions has $q_i\le\delta$, where $1\le k\le d-2$. Let $L,R$ be the two petals immediately outside the block. The chord triangle inequality along the block and the disjointness of $L,R$ give
+\[
+ q_Lq_R\le \delta(q_L+q_R)+(k-1)\delta^2.
+\]
+If both exceeded $4\delta$, division by their product would bound the right side by a fraction at most $1/4+1/4+4/16<1$ of the left side, a contradiction. Starting at a petal of minimum $q_i$, expand this block until it contains $d-1$ petals. At that stage $\delta=4^{d-2}\min_i q_i$. Every successive chord has length at most $2\delta$, because one endpoint belongs to the block and all $q_i<1$.
+
+The closed polygon of directions has perimeter at least $2$: the rays surround the center, so they cannot all lie in an open semicircle, and some pair of directions has distance at least $\sqrt2$. Both polygonal arcs between that pair have at least its chord length. Consequently $2d\delta\ge2$ and $\min_i q_i\ge1/(d4^{d-2})\ge2^{-13}$ for $3\le d\le7$. Finally $r_i\ge q_i^2$.
+\end{proof}
+
+\section{Proof of the bounds}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $n\le3$, use unit disks: a triangle of mutually tangent disks for the complete graph, equally spaced tangent disks in a straight path for the two-edge graph, and at least unit clearance for nonedges in the one-edge or edgeless graphs.
+
+Assume $n\ge4$ and pack the augmentation from Lemma~\ref{augmentation}, normalized at $abd$. Disk $c$ touches all three exterior disks, so its radius is $2/\sqrt3-1>1/8$ (the centers of the exterior disks form an equilateral triangle of side two). Every interior disk has radius at most $1$: its center lies in that triangle and is within distance $2$ of each exterior center. Propagate Lemma~\ref{ring} along the paths of Lemma~\ref{augmentation}. Every rim disk, including every spacer, has radius at least
+\[
+ \tfrac18\,2^{-26(\lceil\log_2 n\rceil+3)}
+ \ \ge\ r_0:=2^{-107}n^{-26}.
+\]
+Deleting the auxiliary disks leaves exactly the original contacts because the original graph is induced. This proves the radius ratio bound.
+
+To show clearance, first bound the radii of the auxiliary face centers as well. If the central radius of such a face disk is $r$, it touches at least three rim disks of radii at least $r_0$. Among three directions on the unit circle some pair has chord at most $\sqrt3$. The scaled petal inequality from Lemma~\ref{ring} bounds that same chord below by $2r_0/(r+r_0)$. Hence $r\ge (2/\sqrt3-1)r_0>r_0/8$. The annulus path argument also bounds every annular disk except the three exterior ones: use the same path to the penultimate ring and then stop at the required layer (or at $c$). Thus every disk radius lies in $[\rho,1]$ for $\rho=r_0/8$.
+
+Fix an original vertex $v$. Its neighbors bound a simple polygon in the center drawing; its edges connect consecutive neighbors, and its interior consists of the open star at $v$ together with the center and its incident open spokes. Let $b,c'$ be consecutive neighbor centers, $Q$ their mutual tangency and $P$ the contact of the disk at $b$ with the disk at $v$. If $\theta$ is the angle at $b$ between the rays to $v$ and $c'$, the cosine rule gives
+\[
+ \sin^2(\theta/2)=
+ \frac{r_v r_{c'}}{(r_b+r_v)(r_b+r_{c'})}\ \ge\ \rho^2/4.
+\]
+For $y$ on the segment from $b$ to $Q$, the distance to $P$ is at least $r_b\sin\theta$ when $\theta\le\pi/2$, and at least $r_b$ otherwise. Both are at least $\rho^2/2$. The disk at $b$ lies in the external tangent halfplane of the disk at $v$ through $P$, so
+\[
+ |y-v|^2-r_v^2\ge |y-P|^2\ge \rho^4/4.
+\]
+Here and below a vertex denotes its center in distance expressions. Both endpoints of the wall edge are neighbor centers within distance $2$ of $v$, so $|y-v|+r_v\le3\le4$. The same argument for the segment from $Q$ to $c'$ shows that every wall point of the neighbor polygon is at distance at least $r_v+\rho^4/16$ from $v$.
+
+The center of a nonneighbor lies outside this polygon, by the straight triangulation. The open disk of that nonneighbor does not meet the polygon wall, since each wall edge is in its two neighboring disks and even their point of tangency cannot be interior to a third disk. The entire nonneighbor disk therefore lies outside the polygon interior. The distance from $v$ to that disk is at least $r_v+\rho^4/16$, so the disk-to-disk gap is at least $\rho^4/16=2^{-444}n^{-104}$.
+\end{proof}
+
+\section{Scope and reproducibility}
+Once the classical packing theorem supplies an exact representation, the estimates above are explicit. If instead I use the sharp Ring Lemma constant of Aharonov~\cite{Aha,BW}, the factor per comparison for degree at most seven is $1/88$, and the radius ratio improves to $O(n^{\log_2 88})$. This is an upper bound, not a sharp exponent. The clearance bound concerns Euclidean gap in the specified normalization. It makes noncontacts robust to sufficiently accurate numerical display, but does not assert rational coordinates or exact numerical preservation of tangencies.
+
+The accompanying Python checker independently constructs the combinatorial augmentation on finite inputs and checks the induced graph, oriented triangulation, links, path lengths, and degree bounds on 530 input graphs (94,858 oriented triangles). The Lean companion verifies the arithmetic for the radius and clearance constants, a general chain comparison, the block-size identity, and finite annulus certificates. The general plane augmentation and circle-packing arguments are proved in the article, not formalized in Lean.
+
+\section*{AI Usage Declaration}
+GPT-6.3 Astra (OpenAI) assisted with literature exploration and proof development. AI tools also assisted with drafting, the Lean companion, and reproducibility checks. The scope of the formal and computational checks is stated above and in the archive.
+
+\begin{thebibliography}{9}
+\bibitem{Aha} D.~Aharonov, \emph{The sharp constant in the ring lemma}, Complex Variables Theory Appl. \textbf{33} (1997), 27--31.
+\bibitem{Alam} M.~J. Alam, David~Eppstein, M.~T. Goodrich, S.~G. Kobourov and S.~Pupyrev, \emph{Balanced circle packings for planar graphs}, Graph Drawing, LNCS \textbf{8871} (2014), 125--136.
+\href{https://doi.org/10.1007/978-3-662-45803-7_11}{DOI}; \href{https://arxiv.org/abs/1408.4902}{arXiv:1408.4902}.
+\bibitem{BW} R.~W. Barnard and G.~B. Williams, \emph{Combinatorial excursions in moduli space}, Pacific J. Math. \textbf{205} (2002), 3--31.
+\href{https://doi.org/10.2140/pjm.2002.205.3}{doi:10.2140/pjm.2002.205.3}.
+\bibitem{BK} F.~Bernhart and P.~C. Kainen, \emph{The book thickness of a graph}, J. Combin. Theory Ser.~B \textbf{27} (1979), 320--331.
+\href{https://doi.org/10.1016/0095-8956(79)90021-2}{doi:10.1016/0095-8956(79)90021-2}.
+\bibitem{Jain} J.~Jain, S.~Pallathumadam and D.~Rajendraprasad, \href{https://doi.org/10.7155/jgaa.00648}{\emph{B$_0$-VPG representation of AT-free outerplanar graphs}}, J. Graph Algorithms Appl. \textbf{27} (2023), 853--869.
+\bibitem{Koebe} P.~Koebe, \emph{Kontaktprobleme der konformen Abbildung}, Ber. S\"achs. Akad. Wiss. Leipzig Math.-Phys. Kl. \textbf{88} (1936), 141--164.
+\bibitem{RS} B.~Rodin and D.~Sullivan, \emph{The convergence of circle packings to the Riemann mapping}, J. Differential Geom. \textbf{26} (1987), 349--360.
+\href{https://doi.org/10.4310/jdg/1214441375}{doi:10.4310/jdg/1214441375}.
+\end{thebibliography}
+\end{document}
